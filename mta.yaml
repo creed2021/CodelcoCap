@@ -3,11 +3,11 @@ ID: form_medicos_cap
 description: A simple CAP project.
 version: 1.0.0
 modules:
-  - name: form_medicos_cap-srv
+  - name: form_medicos_cap-srv-qas
     type: nodejs
     path: gen/srv
     requires:
-      - name: form_medicos_cap-db
+      - name: form_medicos_cap-db-qas
       - name: uaa_form_medicos_cap
     provides:
       - name: srv-api
@@ -21,7 +21,7 @@ modules:
     type: hdb
     path: gen/db
     requires:
-      - name: form_medicos_cap-db
+      - name: form_medicos_cap-db-qas
     parameters:
       buildpack: nodejs_buildpack
     build-parameters:
@@ -30,7 +30,7 @@ modules:
     type: approuter.nodejs
     path: app
     requires:
-      - name: form_medicos_cap_html_repo_runtime
+      - name: form_medicos_cap_qas_html_repo_runtime
       - name: uaa_form_medicos_cap
       - name: srv-api
         group: destinations
@@ -45,20 +45,20 @@ modules:
     type: com.sap.application.content
     path: .
     requires:
-      - name: form_medicos_cap_html_repo_host
+      - name: form_medicos_cap_qas_html_repo_host
         parameters:
           content-target: true
     build-parameters:
       ignore: ["node_modules/",".git/",".vscode/"]
 resources:
-  - name: form_medicos_cap-db
+  - name: form_medicos_cap-db-qas
     type: com.sap.xs.hdi-container
     parameters:
       service: hana
       service-plan: hdi-shared
     properties:
       hdi-service-name: '${service-name}'
-  - name: form_medicos_cap_html_repo_runtime
+  - name: form_medicos_cap_qas_html_repo_runtime
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
@@ -68,9 +68,9 @@ resources:
     parameters:
       path: ./xs-security.json
       service: xsuaa
-      service-name: form_medicos_cap-xsuaa-service
+      service-name: form_medicos_cap_qas-xsuaa-service
       service-plan: application
-  - name: form_medicos_cap_html_repo_host
+  - name: form_medicos_cap_qas_html_repo_host
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
