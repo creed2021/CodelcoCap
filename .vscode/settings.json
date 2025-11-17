@@ -1,0 +1,10 @@
+{
+  "files.exclude": {
+    "**/.gitignore": true,
+    "**/.git": true,
+    "**/.vscode": true
+  },
+  "SAP HANA Database Explorer.ShowXsAdvancedConnections": true,
+  "SAP HANA Project Explorer.bind.confirm existing service": false,
+  "SAP HANA Project Explorer.bind.confirm automatic undeployment": false
+}
