@@ -6,9 +6,9 @@ entity formulario {
         tipo_formulario                   : Association to one tipo_formulario; //1 = "Dermatológico", 2 = "Voz", 3 = "Otras", 4 = "Salud Mental", 5 = "Músculo-esquelética", 6 = "EPT - Salud Mental"  , 7 = Macro, 8 = Micro
         fecha_creacion                    : Timestamp;
         usuario_creador                   : String(20);
-        email_usuario                     : String(32);
+        email_usuario                     : String(241);
         usuario_aprobador                 : String(20);
-        email_usuario_aprobador           : String(32);
+        email_usuario_aprobador           : String(241);
         estado_formulario                 : Association to one estado_formulario; //1 = "Borrador", 2 = "Enviado a revisión", 3 = "En revisión", 4 = "Enviado a SAP"
         imagenes_consentimiento_informado : Boolean;
         tratamiento_indicado              : String(256);
@@ -530,7 +530,7 @@ entity medico {
         especialidad      : String(10);
         apellido_materno  : String(30);
         otro_especialidad : String(100);
-        email             : String(32); // para EPT-SM 01/06/2022
+        email             : String(241); // para EPT-SM 01/06/2022
         profesion         : String(10); // para EPT-SM 01/06/2022
         otra_profesion    : String(100);// para EPT-SM 01/06/2022
 }
@@ -548,7 +548,7 @@ entity estado_formulario {
 entity aprobador {
     key ID              : UUID;
         formulario      : Association to formulario;
-        email_aprobador : String(32);
+        email_aprobador : String(241);
 }
 
 entity presencias_factores_riesgo {
