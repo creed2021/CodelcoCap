@@ -1,5 +1,5 @@
 {
-  "name": "form_medicos_cap",
+  "name": "form_medicos_cap_qas",
   "version": "1.0.0",
   "description": "A simple CAP project.",
   "dependencies": {

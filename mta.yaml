@@ -1,14 +1,14 @@
 _schema-version: '3.1'
-ID: form_medicos_cap
+ID: form_medicos_cap_qas
 description: A simple CAP project.
 version: 1.0.1
 modules:
-  - name: form_medicos_cap-srv
+  - name: form_medicos_cap-srv-qas
     type: nodejs
     path: gen/srv
     requires:
-      - name: form_medicos_cap-db
-      - name: uaa_form_medicos_cap
+      - name: form_medicos_cap-db-qas
+      - name: uaa_form_medicos_cap_qas
     provides:
       - name: srv-api
         properties:
@@ -17,36 +17,36 @@ modules:
       buildpack: nodejs_buildpack
     build-parameters:
       builder: npm-ci
-  - name: form_medicos_cap-db-deployer
+  - name: form_medicos_cap-db-deployer-qas
     type: hdb
     path: gen/db
     requires:
-      - name: form_medicos_cap-db
+      - name: form_medicos_cap-db-qas
     parameters:
       buildpack: nodejs_buildpack
     build-parameters:
-      ignore: ["node_modules/",".git/",".vscode/"]    
+      ignore: ["node_modules/",".git/",".vscode/"]
 resources:
-  - name: form_medicos_cap-db
+  - name: form_medicos_cap-db-qas
     type: com.sap.xs.hdi-container
     parameters:
       service: hana
       service-plan: hdi-shared
     properties:
       hdi-service-name: '${service-name}'
-  - name: form_medicos_cap_html_repo_runtime
+  - name: form_medicos_cap_qas_html_repo_runtime
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
       service-plan: app-runtime
-  - name: uaa_form_medicos_cap
+  - name: uaa_form_medicos_cap_qas
     type: org.cloudfoundry.managed-service
     parameters:
       path: ./xs-security.json
       service: xsuaa
-      service-name: form_medicos_cap-xsuaa-service
+      service-name: form_medicos_cap_qas-xsuaa-service
       service-plan: application
-  - name: form_medicos_cap_html_repo_host
+  - name: form_medicos_cap_qas_html_repo_host
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
