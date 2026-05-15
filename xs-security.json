@@ -1,5 +1,5 @@
 {
-  "xsappname": "form_medicos_cap_qas",
+  "xsappname": "form_medicos_cap",
   "tenant-mode": "dedicated",
   "description": "Security profile of called application",
   "scopes": [
