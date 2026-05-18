@@ -8,7 +8,7 @@ modules:
     path: gen/srv
     requires:
       - name: form_medicos_cap-db
-      - name: uaa_form_medicos_cap
+      - name: form_medicos_cap-auth
     provides:
       - name: srv-api
         properties:
@@ -39,13 +39,15 @@ resources:
     parameters:
       service: html5-apps-repo
       service-plan: app-runtime
-  - name: uaa_form_medicos_cap
+  - name: form_medicos_cap-auth
     type: org.cloudfoundry.managed-service
     parameters:
       path: ./xs-security.json
-      service: xsuaa
-      service-name: form_medicos_cap-xsuaa-service
+      service: xsuaa      
       service-plan: application
+      config:
+        xsappname: form_medicos_cap_prd
+        tenant-mode: dedicated
   - name: form_medicos_cap_html_repo_host
     type: org.cloudfoundry.managed-service
     parameters:
