@@ -518,7 +518,7 @@ entity estudio_pdt {
         fecha_realizacion_estudio : Date;
         hora_inicio               : Time;
         hora_termino              : Time;
-        observaciones             : String(256);
+        observaciones             : String(2000);
 }
 entity antecedentes_del_trabajo {
     key ID                            : UUID;
