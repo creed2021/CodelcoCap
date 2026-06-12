@@ -578,9 +578,9 @@ entity antecedentes_del_trabajo {
         antiguedad_en_cargo_meses     : Integer;
         antiguedad_en_cargo_anios     : Integer;
         funcion_especifica_contrato   : String(256);
-        trabajo_efectua_trabajador    : String(256);
+        trabajo_efectua_trabajador    : String(2000);
         cambios_en_funciones          : Boolean;
-        descripcion_cambios           : String(256);
+        descripcion_cambios           : String(2000);
         jornada_44_45                 : Boolean;
         excluido_jornada_44_45        : String(256);
         jornada_diaria                : String(1); //Jornada diaria: 1 = Diurna, 2 = Turno fijo de noche, 3 = Turno rotativo, 4 = Otros
@@ -602,7 +602,7 @@ entity antecedentes_del_trabajo {
         descripcion_horas_extras      : String(256);
         tiene_eval_desempenio         : Boolean;
         resultado_eval_desempenio     : String(256);
-        descripcion_eval_desempenio   : String(256);
+        descripcion_eval_desempenio   : String(2000);
         aplico_cuestionario           : String(1); // Se aplicó cuestionario SUSESO-ISTAS21: 1 = SI, 2 = NO, 3 = EN PROCESO, 4 = SI, PERO EMPLEADOR NO FACILITA LA INFORMACIÓN
         version_cuestionario          : String(1); // Versión aplicada SUSESO-ISTAS21: 1 = Version Breve, 2 = Version Completa. Habilitado si Se_aplico_Cuestionario_SUSESO_ISTAS21 es 1 o 3
         cuestionario_dimension_1      : String(1); // Dimensión 1: 1 = Bajo, 2 = Medio, 3 = Alto. Habilitado si Se_aplico_Cuestionario_SUSESO_ISTAS21 es 1
